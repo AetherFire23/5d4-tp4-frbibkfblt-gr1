@@ -20,7 +20,6 @@ public class KnightRegionScript : MonoBehaviour
         SceneLoadedListener sceneLoadedLister = FindFirstObjectByType<SceneLoadedListener>();
         sceneLoadedLister.IsKnightSceneLoaded = true;
         sceneLoadedLister.LoadData();
-        birdInventory = FindAnyObjectByType<BirdInventory>();
 
         Knight.TriggerOnKnightFullyCured += GameManager.Instance.EndGame;
         Knight.TriggerOnKnightDeath += GameManager.Instance.EndGame;
@@ -28,6 +27,12 @@ public class KnightRegionScript : MonoBehaviour
         KnightStatusPanel statusPanel = FindFirstObjectByType<KnightStatusPanel>();
         statusPanel.SubscribeToAfflictionUpdates();
         this.Knight.Refresh();
+    }
+
+    public void Start()
+    {
+        birdInventory = FindAnyObjectByType<BirdInventory>();
+        
     }
 
     public void OnCollisionEnter(Collision collision)

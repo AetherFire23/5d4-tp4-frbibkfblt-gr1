@@ -2727,7 +2727,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &70447701
 Transform:
   m_ObjectHideFlags: 0
@@ -11847,7 +11847,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 497292874613878807, guid: 7ecc6eaf80421e740b6944c4321ad9c6, type: 3}
       propertyPath: m_Name
-      value: ItemSpot (4)
+      value: MajorItemCure_Poison
       objectReference: {fileID: 0}
     - target: {fileID: 2421243578148127192, guid: 7ecc6eaf80421e740b6944c4321ad9c6, type: 3}
       propertyPath: 'spawnableItems.Array.data[0]'
@@ -11859,11 +11859,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3625104740626836481, guid: 7ecc6eaf80421e740b6944c4321ad9c6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -56.602367
+      value: -54.27
       objectReference: {fileID: 0}
     - target: {fileID: 3625104740626836481, guid: 7ecc6eaf80421e740b6944c4321ad9c6, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1257.018
+      value: -1254.53
       objectReference: {fileID: 0}
     - target: {fileID: 3625104740626836481, guid: 7ecc6eaf80421e740b6944c4321ad9c6, type: 3}
       propertyPath: m_LocalRotation.w
@@ -46424,6 +46424,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ItemSpot
       objectReference: {fileID: 0}
+    - target: {fileID: 2421243578148127192, guid: 7ecc6eaf80421e740b6944c4321ad9c6, type: 3}
+      propertyPath: 'spawnableItems.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1525357401619793132}
     - target: {fileID: 3625104740626836481, guid: 7ecc6eaf80421e740b6944c4321ad9c6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1725.59
@@ -58695,6 +58699,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 312dc956f9b0e3b4eb8dd596ca51958f, type: 3}
+--- !u!1 &1525357401619793132 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5400476932119627570, guid: 312dc956f9b0e3b4eb8dd596ca51958f, type: 3}
+  m_PrefabInstance: {fileID: 1525357401619793131}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1812885540235957666 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5907673159241881490, guid: a5389d832b0b9f64ab82836238418869, type: 3}
