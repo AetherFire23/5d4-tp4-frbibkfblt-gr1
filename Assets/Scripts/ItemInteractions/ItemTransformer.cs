@@ -11,11 +11,14 @@ public class ItemTransformer : MonoBehaviour
     [SerializeField] private List<KnightAfflictionTypes> inflicts;
     [SerializeField] private List<KnightAfflictionTypes> prevents;
     [SerializeField] private List<KnightAfflictionTypes> persists;
+    
+    [SerializeField] private AudioClip audioClip;
+    [SerializeField] private AudioSource audioSource;
 
     public void OnTriggerEnter(Collider other)
     {
         FoodManager foodManager = other.GetComponent<FoodManager>();
-        
+
         if (foodManager is null)
         {
             Debug.Log("Not food manager");
@@ -41,9 +44,11 @@ public class ItemTransformer : MonoBehaviour
             Prevents = this.prevents,
             Persists = this.persists
         };
-        foodManager.UpdateReagentStats(reagentStats);
-        Debug.Log("Updated");
         
+        foodManager.UpdateReagentStats(reagentStats);
+        
+        this.audioSource.PlayOneShot(audioClip);
+
         // TODO: Jouer un son, quelque chose ? 
     }
 }
