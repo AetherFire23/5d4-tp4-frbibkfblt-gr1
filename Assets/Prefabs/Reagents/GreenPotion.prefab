@@ -103,8 +103,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   name: GreenPotion
-  cures: 02000000
-  inflicts: 
+  cures: 
+  inflicts: 02000000
   prevents: 
   persists: 
   sizeMultiplier: 1.2

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using ItemInteractions;
 using Knight.Pure;
 using SaveSystem;
 using UnityEngine;
@@ -7,8 +8,8 @@ using UnityEngine;
 public class FoodManager : MonoBehaviour
 {
     private Rigidbody rb;
-    
-    private Vector3 FORWARD_GRAB = new Vector3(0,0 , -0.2f);
+
+    private Vector3 FORWARD_GRAB = new Vector3(0, 0, -0.2f);
     private Vector3 DROP_HIGHER = new Vector3(0, 1, 0);
 
     [SerializeField] private string name;
@@ -19,7 +20,7 @@ public class FoodManager : MonoBehaviour
 
     public Reagent Reagent;
     public float sizeMultiplier = 1.2f;
-    [NonSerialized] public string Id; 
+    [NonSerialized] public string Id;
 
     private void Awake()
     {
@@ -66,7 +67,7 @@ public class FoodManager : MonoBehaviour
         );
     }
 
-    public class FoodObjectData: ObjectData
+    public class FoodObjectData : ObjectData
     {
         public string name;
         public List<KnightAfflictionTypes> cures;
@@ -74,14 +75,14 @@ public class FoodManager : MonoBehaviour
         public List<KnightAfflictionTypes> prevents;
         public List<KnightAfflictionTypes> persists;
 
-        public FoodObjectData(Transform transform, 
+        public FoodObjectData(Transform transform,
             List<KnightAfflictionTypes> cures,
             List<KnightAfflictionTypes> inflicts,
             List<KnightAfflictionTypes> prevents,
             List<KnightAfflictionTypes> persists,
             string name,
             string id
-            ) : base(transform)
+        ) : base(transform)
         {
             this.cures = cures;
             this.inflicts = inflicts;
@@ -91,10 +92,19 @@ public class FoodManager : MonoBehaviour
             Id = id;
         }
     }
-}
 
-public enum FoodType
-{
-    GoodFood,
-    BadFood
+    public void UpdateReagentStats(ReagentStats newReagentStats)
+    {
+        // Updater le script
+        this.cures = newReagentStats.Cures;
+        this.inflicts = newReagentStats.Inflicts;
+        this.prevents = newReagentStats.Prevents;
+        this.persists = newReagentStats.Persists;
+
+        // Updater le modele en-dessous
+        this.Reagent.Cures = newReagentStats.Cures;
+        this.Reagent.Inflictions = newReagentStats.Inflicts;
+        this.Reagent.Preventions = newReagentStats.Prevents;
+        this.Reagent.Persistences = newReagentStats.Persists;
+    }
 }
