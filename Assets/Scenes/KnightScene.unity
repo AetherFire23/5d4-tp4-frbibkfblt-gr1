@@ -1217,7 +1217,7 @@ BoxCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 5.18, y: 5.19, z: 13}
-  m_Center: {x: 0.018524736, y: 0.19398348, z: 0.022026658}
+  m_Center: {x: 0.018524736, y: 2.5, z: 0.022026658}
 --- !u!198 &1768940246 stripped
 ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 9025435444988080573, guid: d4bacdf68b0bedb43a125e12e5822695, type: 3}
