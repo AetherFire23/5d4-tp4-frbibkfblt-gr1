@@ -1381,6 +1381,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TempNote
       objectReference: {fileID: 0}
+    - target: {fileID: 4924376169285929891, guid: de357a091b267194d811607784be3853, type: 3}
+      propertyPath: text
+      value: Secourez-moi...
+      objectReference: {fileID: 0}
     - target: {fileID: 4940367873686620907, guid: de357a091b267194d811607784be3853, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -1663,15 +1667,27 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 88753120079075505, guid: eeb1f245a9d31a940b9c2bd559e2c64c, type: 3}
       propertyPath: m_text
-      value: sdsd
+      value: sdsdsds
       objectReference: {fileID: 0}
     - target: {fileID: 88753120079075505, guid: eeb1f245a9d31a940b9c2bd559e2c64c, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 88753120079075505, guid: eeb1f245a9d31a940b9c2bd559e2c64c, type: 3}
       propertyPath: m_fontSize
-      value: 72
+      value: 75
+      objectReference: {fileID: 0}
+    - target: {fileID: 88753120079075505, guid: eeb1f245a9d31a940b9c2bd559e2c64c, type: 3}
+      propertyPath: m_fontStyle
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 88753120079075505, guid: eeb1f245a9d31a940b9c2bd559e2c64c, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 75
+      objectReference: {fileID: 0}
+    - target: {fileID: 88753120079075505, guid: eeb1f245a9d31a940b9c2bd559e2c64c, type: 3}
+      propertyPath: m_enableAutoSizing
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 606767533524093862, guid: eeb1f245a9d31a940b9c2bd559e2c64c, type: 3}
       propertyPath: m_Name
