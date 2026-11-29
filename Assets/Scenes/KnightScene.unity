@@ -867,10 +867,17 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 3757929468349793983, guid: 2accb331dd019ce44b1b7cdb4af4b61d, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2937672411430007064, guid: 2accb331dd019ce44b1b7cdb4af4b61d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1475440732}
+    - targetCorrespondingSourceObject: {fileID: 2937672411430007064, guid: 2accb331dd019ce44b1b7cdb4af4b61d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1475440737}
   m_SourcePrefab: {fileID: 100100000, guid: 2accb331dd019ce44b1b7cdb4af4b61d, type: 3}
 --- !u!1 &1326689275
 GameObject:
@@ -1168,6 +1175,49 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5575f11f7f2e4214b92091e3824f5226, type: 3}
+--- !u!1 &1475440731 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2937672411430007064, guid: 2accb331dd019ce44b1b7cdb4af4b61d, type: 3}
+  m_PrefabInstance: {fileID: 1262220469}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1475440732
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1475440731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44a36972161918248ad4fb5dc090a1f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  InteractibleItemName: Steak
+  cures: 00000000
+  inflicts: 
+  prevents: 
+  persists: 
+--- !u!65 &1475440737
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1475440731}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 5.18, y: 5.19, z: 13}
+  m_Center: {x: 0.018524736, y: 0.19398348, z: 0.022026658}
 --- !u!198 &1768940246 stripped
 ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 9025435444988080573, guid: d4bacdf68b0bedb43a125e12e5822695, type: 3}
