@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 468272193730890836}
   - component: {fileID: 8765786912784532727}
   - component: {fileID: 8274838515084866731}
-  - component: {fileID: 5913783889987858516}
   - component: {fileID: 1464878591088270586}
   - component: {fileID: 3455648683777522456}
   - component: {fileID: 7723058830178442703}
@@ -91,28 +90,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &5913783889987858516
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3090278217525791617}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4300000, guid: 1533a2d285f60f848a786d5090ce4602, type: 3}
 --- !u!114 &1464878591088270586
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: -3209495049722054398}
   - component: {fileID: 7545235257486364397}
   - component: {fileID: 3289359479313570325}
-  - component: {fileID: 2277036280376447062}
   - component: {fileID: -4094798906509234489}
   - component: {fileID: 6165599206004874133}
   m_Layer: 0
@@ -50,8 +49,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   name: Tomato
-  cures: 00000000
-  inflicts: 
+  cures: 02000000
+  inflicts: 00000000
   prevents: 02000000
   persists: 
   sizeMultiplier: 1.2
@@ -109,28 +108,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &2277036280376447062
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3419276851573974331}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4300000, guid: 7ce9c9adbdf5256448092bc2f8ab7101, type: 3}
 --- !u!65 &-4094798906509234489
 BoxCollider:
   m_ObjectHideFlags: 0
