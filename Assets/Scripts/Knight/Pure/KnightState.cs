@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+
 namespace Knight.Pure
 {
     [Serializable]
@@ -10,11 +11,10 @@ namespace Knight.Pure
         public event OnKnightDeath TriggerOnKnightDeath;
        
         public delegate void OnKnightFullyCured(KnightState knightState);
-
      
         public event OnKnightFullyCured TriggerOnKnightFullyCured;
 
-        public int Health { get; set; } = 1;
+        public int Health { get; set; } = 2;
         public KnightAffliction Hunger { get; set; } = new(KnightAfflictionTypes.Hunger);
         public KnightAffliction Poison { get; set; } = new(KnightAfflictionTypes.Poison);
         public KnightAffliction Bleeding { get; set; } = new(KnightAfflictionTypes.Bleeding);
