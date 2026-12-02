@@ -11,6 +11,7 @@ namespace UI_Scripts
         public GameObject settingsPanel;
         public GameObject quitPanel;
         public NoclipPlayerController player;
+        public GameObject savePanel;
 
         void Update()
         {
@@ -57,24 +58,17 @@ namespace UI_Scripts
             GameManager.Instance.Pause();
         }
 
+        // ReSharper disable Unity.PerformanceAnalysis
         public void SwitchUIPanels(GameObject sourcePanel, GameObject targetPanel)
         {
             StartCoroutine(FadeHelper.SwitchPanels(sourcePanel, targetPanel));
         }
 
-        public static void SaveGame()
+        public void SaveGame()
         {
-            Persistance.ClearFoodItems();
-            foreach (var foodManager in FindObjectsByType<FoodManager>(FindObjectsSortMode.None))
-            {
-                Persistance.RegisterFoodItem(foodManager.GetObjectData());
-                Persistance.RegisterPlayerData(FindFirstObjectByType<NoclipPlayerController>().GetObjectData());
-            }
-
-            Persistance.Save(SceneLoadedListener.saveName);
-            ;
+            SwitchUIPanels(pausePanel, savePanel);
         }
-
+        
         public void OpenSettings()
         {
             SwitchUIPanels(pausePanel, settingsPanel);
