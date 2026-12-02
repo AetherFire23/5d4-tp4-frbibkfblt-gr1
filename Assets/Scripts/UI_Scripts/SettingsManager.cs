@@ -12,7 +12,7 @@ namespace UI_Scripts
 
         void Start()
         {
-            globalVolumeSlider.value = AudioListener.volume;
+            globalVolumeSlider.value = PlayerPrefs.GetFloat("GlobalVolume", 1f);
             musicVolumeSlider.value = PlayerPrefs.GetFloat("MusicVolume", 1f);
             fullscreenToggle.isOn = Screen.fullScreen;
 
