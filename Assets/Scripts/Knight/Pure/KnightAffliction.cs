@@ -81,5 +81,10 @@ namespace Knight.Pure
         {
             this.TriggerOnUpdated.Invoke(this);
         }
+
+        public override string ToString()
+        {
+            return KnightAfflictionType.ToString();
+        }
     }
 }

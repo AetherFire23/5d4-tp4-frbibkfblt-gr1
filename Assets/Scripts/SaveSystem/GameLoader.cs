@@ -24,11 +24,12 @@ namespace SaveSystem
 
         public KnightRegionSave GetKnightRegionSave(string dirname)
         {
-            KnightRegionSave obj = (KnightRegionSave)GetObjectDatasFromFile<KnightRegionSave>(dirname, "knight_status.json").First();
+            KnightRegionSave obj =
+                (KnightRegionSave)GetObjectDatasFromFile<KnightRegionSave>(dirname, "knight_status.json").First();
             return obj;
         }
 
-        private List<ObjectData> GetObjectDatasFromFile<T>(string dirName, string save) where T: ObjectData
+        private List<ObjectData> GetObjectDatasFromFile<T>(string dirName, string save) where T : ObjectData
         {
             String jsonString = File.ReadAllText(Path.Combine(Application.persistentDataPath, dirName, save));
             AllObjectData<T> objectDatas = JsonConvert.DeserializeObject<AllObjectData<T>>(jsonString);
@@ -45,6 +46,12 @@ namespace SaveSystem
         public bool SaveExists(string dirName)
         {
             return Directory.Exists(Path.Combine(Application.persistentDataPath, dirName));
+        }
+
+        public SavePreview GetSavePreview(string dirName)
+        {
+            KnightRegionSave save = GetKnightRegionSave(dirName);
+            return new SavePreview(save);
         }
     }
 }

@@ -93,5 +93,11 @@ namespace SaveSystem
         {
             Instance.foodItems.Clear();
         }
+
+        public static SavePreview GetSavePreview(string save1Name)
+        {
+            return Instance._gameLoader.GetSavePreview(save1Name);
+        }
+        
     }
 }
