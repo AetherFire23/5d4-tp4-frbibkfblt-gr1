@@ -53,7 +53,7 @@ public class SceneLoadedListener : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.F1))
         {
-            SaveMenu.Save(saveName);
+            SaveMenu.SaveGame(saveName);
         }
     }
 }

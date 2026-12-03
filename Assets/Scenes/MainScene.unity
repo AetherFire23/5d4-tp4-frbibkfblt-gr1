@@ -59771,6 +59771,10 @@ PrefabInstance:
       value: save1
       objectReference: {fileID: 0}
     - target: {fileID: 8363440832526633995, guid: 88df8ec2d4b81e0499432fddf93c4a1d, type: 3}
+      propertyPath: backPanel
+      value: 
+      objectReference: {fileID: 1786543881}
+    - target: {fileID: 8363440832526633995, guid: 88df8ec2d4b81e0499432fddf93c4a1d, type: 3}
       propertyPath: saveSlot1
       value: 
       objectReference: {fileID: 856193098}
@@ -59785,7 +59789,7 @@ PrefabInstance:
     - target: {fileID: 8363440832526633995, guid: 88df8ec2d4b81e0499432fddf93c4a1d, type: 3}
       propertyPath: parentPanel
       value: 
-      objectReference: {fileID: 1786543881}
+      objectReference: {fileID: 538202228}
     - target: {fileID: 8608718732409705753, guid: 88df8ec2d4b81e0499432fddf93c4a1d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 5

@@ -11,13 +11,20 @@ namespace UI_Scripts
         public Button saveSlot2;
         public Button saveSlot3;
         public GameObject parentPanel;
+        public GameObject backPanel;
 
         void Awake()
         {
             PopulateSaveMenu();
         }
+
+        public void Save(string saveName)
+        {
+            SaveGame(saveName);
+            PopulateSaveMenu();
+        }
         
-        public static void Save(string saveName)
+        public static void SaveGame(string saveName)
         {
             Persistance.ClearFoodItems();
             foreach (var foodManager in FindObjectsByType<FoodManager>(FindObjectsSortMode.None))
@@ -51,12 +58,12 @@ namespace UI_Scripts
 
         private void EnableSaveSlot(Button saveSlot, string saveSlotName)
         {
-            saveSlot.GetComponentInChildren<TextMeshPro>().text = saveSlotName;
+            saveSlot.GetComponentInChildren<TextMeshProUGUI>().text = saveSlotName;
         }
 
         public void Back()
         {
-            StartCoroutine(FadeHelper.SwitchPanels(gameObject, parentPanel));
+            parentPanel.GetComponent<MonoBehaviour>().StartCoroutine(FadeHelper.SwitchPanels(gameObject, backPanel));
         }
     }
 }
