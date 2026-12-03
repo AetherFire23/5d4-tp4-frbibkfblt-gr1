@@ -29,6 +29,7 @@ namespace UI_Scripts
 
         public static void SaveGame(string saveName)
         {
+            print("saving game");
             Persistance.ClearFoodItems();
             foreach (var foodManager in FindObjectsByType<FoodManager>(FindObjectsSortMode.None))
             {
@@ -55,9 +56,10 @@ namespace UI_Scripts
             }
         }
 
-        private void EnableSaveSlot(Button saveSlot, string saveSlotName)
+        private void EnableSaveSlot(Button saveSlot, string saveName)
         {
-            saveSlot.GetComponentInChildren<TextMeshProUGUI>().text = saveSlotName;
+            saveSlot.GetComponentInChildren<TextMeshProUGUI>().text = saveName;
+            saveSlot.GetComponentInChildren<TextMeshProUGUI>().raycastTarget = false;   
         }
 
         public void Back()
