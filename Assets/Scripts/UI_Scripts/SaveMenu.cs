@@ -1,4 +1,5 @@
 ﻿using SaveSystem;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -50,7 +51,7 @@ namespace UI_Scripts
 
         private void EnableSaveSlot(Button saveSlot, string saveSlotName)
         {
-            saveSlot.GetComponent<Text>().text = saveSlotName;
+            saveSlot.GetComponentInChildren<TextMeshPro>().text = saveSlotName;
         }
 
         public void Back()

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8010915511124499179}
   - component: {fileID: 3037316307991789264}
   - component: {fileID: 8363440832526633995}
+  - component: {fileID: 4006421001067652224}
   m_Layer: 5
   m_Name: SavePanel
   m_TagString: Untagged
@@ -96,6 +97,18 @@ MonoBehaviour:
   saveSlot2: {fileID: 0}
   saveSlot3: {fileID: 0}
   parentPanel: {fileID: 0}
+--- !u!225 &4006421001067652224
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 342783887925278985}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1001 &1043345406103502420
 PrefabInstance:
   m_ObjectHideFlags: 0
