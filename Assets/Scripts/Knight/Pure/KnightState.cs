@@ -1,20 +1,21 @@
 ﻿using System;
 using System.Collections.Generic;
+
 namespace Knight.Pure
 {
     [Serializable]
     public class KnightState
     {
+        public const int MAX_HEALTH = 3;
         public delegate void OnKnightDeath(KnightState knightState);
 
         public event OnKnightDeath TriggerOnKnightDeath;
-       
+
         public delegate void OnKnightFullyCured(KnightState knightState);
 
-     
         public event OnKnightFullyCured TriggerOnKnightFullyCured;
 
-        public int Health { get; set; } = 1;
+        public int Health { get; set; }
         public KnightAffliction Hunger { get; set; } = new(KnightAfflictionTypes.Hunger);
         public KnightAffliction Poison { get; set; } = new(KnightAfflictionTypes.Poison);
         public KnightAffliction Bleeding { get; set; } = new(KnightAfflictionTypes.Bleeding);
@@ -27,6 +28,11 @@ namespace Knight.Pure
         public bool IsAllAfflicted => Afflictions.TrueForAll(x => !x.IsCured);
         public bool IsDead => Health == 0;
 
+
+        public KnightState()
+        {
+            this.Health = MAX_HEALTH;
+        }
 
         public void ReceiveReagent(Reagent reagent)
         {
@@ -55,7 +61,7 @@ namespace Knight.Pure
                 TriggerOnKnightFullyCured?.Invoke(this);
             }
         }
-        
+
         public void Refresh()
         {
             foreach (var knightAffliction in this.Afflictions)
