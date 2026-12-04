@@ -1,7 +1,8 @@
-﻿using System;
-
-namespace Knight.Pure
+﻿namespace Knight.Pure
 {
+    /**
+     * A knight's Affliction.
+     */
     public class KnightAffliction
     {
         public delegate void KnightAfflictionUpdated(KnightAffliction affliction);

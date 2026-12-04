@@ -3,6 +3,10 @@ using ItemInteractions;
 using Knight.Pure;
 using UnityEngine;
 
+/**
+* Script that transforms an item's statuses effects when it comes within Trigger range
+* 
+*/
 public class ItemTransformer : MonoBehaviour
 {
     public string InteractibleItemName;
@@ -11,7 +15,7 @@ public class ItemTransformer : MonoBehaviour
     [SerializeField] private List<KnightAfflictionTypes> inflicts;
     [SerializeField] private List<KnightAfflictionTypes> prevents;
     [SerializeField] private List<KnightAfflictionTypes> persists;
-    
+
     [SerializeField] private AudioClip audioClip;
     [SerializeField] private AudioSource audioSource;
 
@@ -21,14 +25,12 @@ public class ItemTransformer : MonoBehaviour
 
         if (foodManager is null)
         {
-            Debug.Log("Not food manager");
             return;
         }
 
         bool isInteractibleItem = foodManager.Reagent.Name == InteractibleItemName;
         if (!isInteractibleItem)
         {
-            Debug.Log("Not an interactible food manager");
             return;
         }
 
@@ -44,9 +46,9 @@ public class ItemTransformer : MonoBehaviour
             Prevents = this.prevents,
             Persists = this.persists
         };
-        
+
         foodManager.UpdateReagentStats(reagentStats);
-        
+
         this.audioSource.PlayOneShot(audioClip);
 
         // TODO: Jouer un son, quelque chose ? 

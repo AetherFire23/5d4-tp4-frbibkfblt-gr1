@@ -3,10 +3,14 @@ using System.Collections.Generic;
 
 namespace Knight.Pure
 {
+    /**
+     * The Knight's state. Tries to
+     */
     [Serializable]
     public class KnightState
     {
         public const int MAX_HEALTH = 3;
+
         public delegate void OnKnightDeath(KnightState knightState);
 
         public event OnKnightDeath TriggerOnKnightDeath;
@@ -62,6 +66,10 @@ namespace Knight.Pure
             }
         }
 
+        /**
+         * Invokes all KnightAffliction's events in order.
+         * Used notable to force refresh a stale UI (ie. loading a game save)
+         */
         public void Refresh()
         {
             foreach (var knightAffliction in this.Afflictions)

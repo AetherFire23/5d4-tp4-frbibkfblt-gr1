@@ -4,6 +4,9 @@ using System.Linq;
 
 namespace Knight.Pure
 {
+    /**
+     *
+     */
     public class Reagent
     {
         public string Name { get; private set; }
@@ -13,7 +16,7 @@ namespace Knight.Pure
         public List<KnightAfflictionTypes> Persistences { get; set; }
 
         public Reagent(string name,
-            IEnumerable<KnightAfflictionTypes> cures = null,
+            IEnumerable<KnightAfflictionTypes> cures = null, // ** C# trick to have optional constructors. Default to null in parameter but assign new list<> in ctor 
             IEnumerable<KnightAfflictionTypes> inflictions = null,
             IEnumerable<KnightAfflictionTypes> preventions = null,
             IEnumerable<KnightAfflictionTypes> persistences = null)
