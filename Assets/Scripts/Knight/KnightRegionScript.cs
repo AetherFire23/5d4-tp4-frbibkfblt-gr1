@@ -5,7 +5,6 @@ using UnityEngine;
 
 public class KnightRegionScript : MonoBehaviour
 {
-    [SerializeField] private float maxHealth;
     [SerializeField] private AudioClip _audioClip;
     [SerializeField] private AudioSource _source;
     [SerializeField] private ParticleSystem fireParticles;
@@ -55,7 +54,7 @@ public class KnightRegionScript : MonoBehaviour
 
 
         var healthMat = _skinnedMeshRenderer.materials.First(x => x.name == "HealthShader2 (Instance)");
-        healthMat.SetFloat("_health", maxHealth - Knight.Health);
+        healthMat.SetFloat("_health", KnightState.MAX_HEALTH - Knight.Health);
     }
 
     public void OnEndAnimation()
