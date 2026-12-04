@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using SaveSystem;
 using UnityEngine;
 
-public class NoclipPlayerController : MonoBehaviour, IUniqueObject
+public class NoclipPlayerController : MonoBehaviour 
 {
     public float maxForwardSpeed = 500;
     public float wingForce = 6700f;
@@ -47,9 +47,12 @@ public class NoclipPlayerController : MonoBehaviour, IUniqueObject
         _rb.linearVelocity /= 10;
         _rb.mass = 25;
         _rb.useGravity = false;
-        _rb.constraints = RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezePositionZ | RigidbodyConstraints.FreezePositionY;
+        _rb.constraints = RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezePositionZ | RigidbodyConstraints.FreezePositionY; // freeze physics on ground otherwise player moves weirdly
     }
 
+    /// <summary>
+    /// Is called when the player starts flapping their wings
+    /// </summary>
     private void OnStartFlying()
     {
         _rb.constraints = RigidbodyConstraints.None;
@@ -71,12 +74,18 @@ public class NoclipPlayerController : MonoBehaviour, IUniqueObject
         }
     }
 
+    /// <summary>
+    /// Is called after the player stopped flapping their wings but is till in the air
+    /// </summary>
     private void OnStartGliding()
     {
-        _rb.maxLinearVelocity *= 2;
+        _rb.maxLinearVelocity *= 2; // allow more acceleration
         _birdTrailController.Trail();
     }
 
+    /// <summary>
+    /// Is called when the bird stops flapping its wings
+    /// </summary>
     private void OnStopFlying()
     {
         if (!_isOnGround)
@@ -89,12 +98,18 @@ public class NoclipPlayerController : MonoBehaviour, IUniqueObject
         torque *= 5;
     }
 
+    /// <summary>
+    /// Is called when the birds either starts flying or lands
+    /// </summary>
     private void OnStopGliding()
     {
         _rb.maxLinearVelocity = maxForwardSpeed;
         _birdTrailController.StopTrail();
     }
 
+    /// <summary>
+    /// Is callled when the landing sequence starts
+    /// </summary>
     private void OnStartLanding()
     {
         RaycastHit hit;
@@ -107,11 +122,17 @@ public class NoclipPlayerController : MonoBehaviour, IUniqueObject
         }
     }
 
+    /// <summary>
+    /// Is called when the landing sequence ends
+    /// </summary>
     private void OnStopLanding()
     {
         _isLanding = false;
     }
 
+    /// <summary>
+    /// Is called when the player jumps
+    /// </summary>
     private void OnLaunch()
     {
         _windNoise.Play();
@@ -122,6 +143,9 @@ public class NoclipPlayerController : MonoBehaviour, IUniqueObject
         _rb.constraints = RigidbodyConstraints.None;
     }
 
+    /// <summary>
+    /// Is continuously called when the player is flying
+    /// </summary>
     private void OnFlying()
     {
         _windNoise.pitch = _rb.linearVelocity.magnitude / 20;
@@ -129,6 +153,9 @@ public class NoclipPlayerController : MonoBehaviour, IUniqueObject
         _staticFlightDirections.Add(transform.up);
     }
 
+    /// <summary>
+    /// Is continuously called when the player if flying
+    /// </summary>
     private void OnGliding()
     {
         _windNoise.pitch = _rb.linearVelocity.magnitude / 20;
@@ -136,9 +163,10 @@ public class NoclipPlayerController : MonoBehaviour, IUniqueObject
         _birdTrailController.SetTrailTime(Vector3.Dot(_rb.linearVelocity, transform.forward)/10);
     }
 
+    
     void OnCollisionEnter(Collision collision)
     {
-        if (_rb.linearVelocity.magnitude > 15f && collision.gameObject.GetComponent<FoodManager>() is null)
+        if (_rb.linearVelocity.magnitude > 15f && collision.gameObject.GetComponent<FoodManager>() is null) // drop item if going too fast
         {
             print("drop");
             _birdInventory.StopGrabbing();
@@ -152,6 +180,9 @@ public class NoclipPlayerController : MonoBehaviour, IUniqueObject
         if (collision.gameObject.CompareTag("Ground")) OnLaunch();
     }
 
+    /// <summary>
+    /// Is called when stationary flight mode is enabled
+    /// </summary>
     private void OnStartStationaryFlight()
     {
         _stationaryFlightActive = true;
@@ -162,6 +193,9 @@ public class NoclipPlayerController : MonoBehaviour, IUniqueObject
         _animator.speed = 0.50f;
     }
 
+    /// <summary>
+    /// Is called when stationary flight mode is disabled
+    /// </summary>
     private void OnStopStationaryFlight()
     {
         _stationaryFlightActive = false;
@@ -176,6 +210,9 @@ public class NoclipPlayerController : MonoBehaviour, IUniqueObject
     {
     }
 
+    /// <summary>
+    /// Stop hop animation
+    /// </summary>
     void ResetHopInt()
     {
         _animator.SetInteger("hop", 0);
@@ -211,7 +248,7 @@ public class NoclipPlayerController : MonoBehaviour, IUniqueObject
 
     private void HandleInput()
     {
-        // events
+        // event logic 
         if (Input.GetButtonDown("Jump"))
         {
             if (!IsOnGroundOrNear())
@@ -251,23 +288,28 @@ public class NoclipPlayerController : MonoBehaviour, IUniqueObject
     // beware code reviewer, lies below physics code to be reviewed with care. In case of brain aneuryism, call 911 
     void FixedUpdate()
     {
+        // physics
         if (_isLanding)
         {
+            // landing logic
             transform.position = Vector3.MoveTowards(transform.position, perchPoint, 10 * Time.deltaTime);
         }
 
         if (IsFlyingWithWings())
         {
+            // push bird in direction of flight and up
             _rb.AddRelativeForce(Vector3.forward * (forwardBias * wingForce * Time.deltaTime), ForceMode.Force);
             _rb.AddForce(Vector3.up * (upBias * wingForce / 2 * Time.deltaTime), ForceMode.Force);
         }
         else if (IsStationaryFlightActive())
         {
+            // push bird in direction of stationary flight
             ApplyAllForces(_staticFlightDirections);
         }
 
         if (IsFreeFlying())
         {
+            // apply torque if bird is in the air but not stationary flying
             ApplyTorque();
         }
 

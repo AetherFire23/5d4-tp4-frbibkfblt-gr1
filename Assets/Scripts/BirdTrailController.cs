@@ -43,6 +43,10 @@ public class BirdTrailController: MonoBehaviour
         StartCoroutine(nameof(DisappearTrail));
     }
 
+    /// <summary>
+    /// Makes the trail of the bird slowly disapear. Use in a coroutine
+    /// </summary>
+    /// <returns></returns>
     public IEnumerator  DisappearTrail()
     {
         float startTime = _renderers[0].time;
@@ -62,6 +66,10 @@ public class BirdTrailController: MonoBehaviour
 
     }
 
+    /// <summary>
+    /// Makese the trail of the bird slowly appear, use in a coroutine
+    /// </summary>
+    /// <returns></returns>
     public IEnumerator  AppearTrail()
     {
         foreach (var trailRenderer in _renderers)
