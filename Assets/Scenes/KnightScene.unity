@@ -119,6 +119,11 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!137 &8776905 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6952581982351725339, guid: 73d2d806a612878428aaa922f205757a, type: 3}
+  m_PrefabInstance: {fileID: 930095095}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &55623725
 GameObject:
   m_ObjectHideFlags: 0
@@ -357,6 +362,67 @@ Transform:
   - {fileID: 7300468329500470624}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -22.486, z: 0}
+--- !u!1001 &474665689
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -6869502311458861642, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: prevents.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 517165518712404790, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1528.871
+      objectReference: {fileID: 0}
+    - target: {fileID: 517165518712404790, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 14.569
+      objectReference: {fileID: 0}
+    - target: {fileID: 517165518712404790, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 2689.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 517165518712404790, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 517165518712404790, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 517165518712404790, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 517165518712404790, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 517165518712404790, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 517165518712404790, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 517165518712404790, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8481652186157774473, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_Name
+      value: BrownMushroom (2)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
 --- !u!1001 &570572176
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -554,6 +620,128 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d9ee0b71d23e6d344812dcd174e42a4a, type: 3}
+--- !u!1001 &836154040
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -6869502311458861642, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: prevents.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 517165518712404790, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1530.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 517165518712404790, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 14.569
+      objectReference: {fileID: 0}
+    - target: {fileID: 517165518712404790, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 2689.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 517165518712404790, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 517165518712404790, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 517165518712404790, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 517165518712404790, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 517165518712404790, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 517165518712404790, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 517165518712404790, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8481652186157774473, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_Name
+      value: BrownMushroom
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+--- !u!1001 &839214565
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -6869502311458861642, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: prevents.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 517165518712404790, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1529.412
+      objectReference: {fileID: 0}
+    - target: {fileID: 517165518712404790, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 14.569
+      objectReference: {fileID: 0}
+    - target: {fileID: 517165518712404790, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 2689.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 517165518712404790, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 517165518712404790, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 517165518712404790, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 517165518712404790, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 517165518712404790, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 517165518712404790, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 517165518712404790, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8481652186157774473, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
+      propertyPath: m_Name
+      value: BrownMushroom (1)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bd163797660c7534a99e3f797bce0be5, type: 3}
 --- !u!1001 &930095095
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -606,6 +794,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Knight D Pelegrini@Sitting Dazed
       objectReference: {fileID: 0}
+    - target: {fileID: 6952581982351725339, guid: 73d2d806a612878428aaa922f205757a, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6952581982351725339, guid: 73d2d806a612878428aaa922f205757a, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: -876546973899608171, guid: 9b2e712bf92cb07469f6067c9a310ac0, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -921,10 +1117,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dcac55a946fab2044b2f1eb6576c517b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  maxHealth: 3
   _audioClip: {fileID: 8300000, guid: 8ff3c85879c0bf14aacba973c7452f6a, type: 3}
   _source: {fileID: 1326689281}
   fireParticles: {fileID: 1768940246}
   knightAnimator: {fileID: 1073603940}
+  healthMaterial: {fileID: 0}
+  _skinnedMeshRenderer: {fileID: 8776905}
 --- !u!82 &1326689281
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1708,4 +1907,7 @@ SceneRoots:
   - {fileID: 3434693590725323795}
   - {fileID: 1375063460}
   - {fileID: 1925407631}
+  - {fileID: 836154040}
+  - {fileID: 839214565}
+  - {fileID: 474665689}
   - {fileID: 6535868694207924777}

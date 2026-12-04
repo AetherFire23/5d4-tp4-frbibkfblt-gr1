@@ -13,6 +13,7 @@ public class FoodManager : MonoBehaviour
     private Vector3 DROP_HIGHER = new Vector3(0, 1, 0);
 
     [SerializeField] private string name;
+    public string FoodName => name;
     [SerializeField] private List<KnightAfflictionTypes> cures;
     [SerializeField] private List<KnightAfflictionTypes> inflicts;
     [SerializeField] private List<KnightAfflictionTypes> prevents;
@@ -34,8 +35,11 @@ public class FoodManager : MonoBehaviour
         rb = GetComponent<Rigidbody>();
     }
 
+    public bool IsGrabbed { get; set; } = false;
+
     public void AttachItem(Transform oiseau)
     {
+        IsGrabbed = true;
         transform.SetParent(oiseau);
         transform.rotation = Quaternion.identity;
         transform.localPosition = FORWARD_GRAB;
@@ -47,6 +51,7 @@ public class FoodManager : MonoBehaviour
 
     public void DetachItem()
     {
+        IsGrabbed = false;
         transform.SetParent(null);
         rb.constraints = RigidbodyConstraints.None;
         transform.Translate(DROP_HIGHER, Space.World);

@@ -29,6 +29,13 @@ namespace SaveSystem
             return obj;
         }
 
+        /// <summary>
+        /// Reads the object data from a save file formatted in json
+        /// </summary>
+        /// <param name="dirName">savename</param>
+        /// <param name="save">savefile name (E.g. player.json)</param>
+        /// <typeparam name="T">type of the objectData</typeparam>
+        /// <returns>A list of object data, empty list if none</returns>
         private List<ObjectData> GetObjectDatasFromFile<T>(string dirName, string save) where T : ObjectData
         {
             String jsonString = File.ReadAllText(Path.Combine(Application.persistentDataPath, dirName, save));
@@ -36,13 +43,11 @@ namespace SaveSystem
             return new List<ObjectData>(objectDatas.objectDatas);
         }
 
-        // private KnightRegionSave GetKnightRegionSave(string dirName, string save)
-        // {
-        //     String jsonString = File.ReadAllText(Path.Combine(Application.persistentDataPath, dirName, save));
-        //     KnightRegionSave objectDatas = JsonUtility.FromJson<KnightRegionSave>(jsonString);
-        //     return objectDatas;
-        // }
-
+        /// <summary>
+        /// Checks if a save exists
+        /// </summary>
+        /// <param name="dirName">the directory of the save (savename)</param>
+        /// <returns>true if the save exists</returns>
         public bool SaveExists(string dirName)
         {
             return Directory.Exists(Path.Combine(Application.persistentDataPath, dirName));

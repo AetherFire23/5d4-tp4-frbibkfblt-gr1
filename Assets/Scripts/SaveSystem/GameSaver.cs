@@ -7,6 +7,11 @@ namespace SaveSystem
 {
     public class GameSaver
     {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="objectData"></param>
+        /// <param name="saveDir"></param>
         public void SavePlayer(ObjectData objectData, string saveDir)
         {
             List<ObjectData> objectDatas = new List<ObjectData> { objectData };

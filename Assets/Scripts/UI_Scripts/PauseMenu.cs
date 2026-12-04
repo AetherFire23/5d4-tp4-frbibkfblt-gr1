@@ -76,6 +76,7 @@ namespace UI_Scripts
 
         public void SaveGame()
         {
+            //the save panel can get all food data and register it in the Persistance Singleton before saving to file
             SwitchUIPanels(pausePanel, savePanel);
         }
 
