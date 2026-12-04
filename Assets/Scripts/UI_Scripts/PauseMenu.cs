@@ -1,4 +1,3 @@
-using SaveSystem;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -12,6 +11,7 @@ namespace UI_Scripts
         public GameObject quitPanel;
         public NoclipPlayerController player;
         public GameObject savePanel;
+        public GameObject loadPanel;
 
         void Update()
         {
@@ -23,6 +23,8 @@ namespace UI_Scripts
             else if (state != GameState.Paused) return;
             else if (settingsPanel.activeSelf) SwitchUIPanels(settingsPanel, pausePanel);
             else if (quitPanel.activeSelf) SwitchUIPanels(quitPanel, pausePanel);
+            else if (savePanel.activeSelf) SwitchUIPanels(savePanel, pausePanel);
+            else if (loadPanel.activeSelf) SwitchUIPanels(loadPanel, pausePanel);
             else Resume();
         }
 
@@ -38,14 +40,22 @@ namespace UI_Scripts
 
         void OnStateChanged(GameState state)
         {
+            //kills a panel fade still running from before
+            StopAllCoroutines();
             player.enabled = state == GameState.Playing;
             pauseRoot.SetActive(state == GameState.Paused);
 
             if (state != GameState.Paused) return;
 
+            CanvasGroup pauseGroup = pausePanel.GetComponent<CanvasGroup>();
+            pauseGroup.alpha = 1f;
+            pauseGroup.interactable = true;
+
             pausePanel.SetActive(true);
             settingsPanel.SetActive(false);
             quitPanel.SetActive(false);
+            savePanel.SetActive(false);
+            loadPanel.SetActive(false);
         }
 
         public void Resume()
@@ -68,7 +78,12 @@ namespace UI_Scripts
         {
             SwitchUIPanels(pausePanel, savePanel);
         }
-        
+
+        public void OpenLoad()
+        {
+            SwitchUIPanels(pausePanel, loadPanel);
+        }
+
         public void OpenSettings()
         {
             SwitchUIPanels(pausePanel, settingsPanel);

@@ -18276,6 +18276,137 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1349128414597473052, guid: 66c2eaf678841384d99f669f1384d96a, type: 3}
   m_PrefabInstance: {fileID: 735420510}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &738771479
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 885473314}
+    m_Modifications:
+    - target: {fileID: 2602774985342290895, guid: bdbd59dd6d10a354bbd9999fa1f677e9, type: 3}
+      propertyPath: backPanel
+      value: 
+      objectReference: {fileID: 137320611}
+    - target: {fileID: 2602774985342290895, guid: bdbd59dd6d10a354bbd9999fa1f677e9, type: 3}
+      propertyPath: parentPanel
+      value: 
+      objectReference: {fileID: 885473309}
+    - target: {fileID: 3184630060485197479, guid: bdbd59dd6d10a354bbd9999fa1f677e9, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3184630060485197479, guid: bdbd59dd6d10a354bbd9999fa1f677e9, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3184630060485197479, guid: bdbd59dd6d10a354bbd9999fa1f677e9, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3184630060485197479, guid: bdbd59dd6d10a354bbd9999fa1f677e9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3184630060485197479, guid: bdbd59dd6d10a354bbd9999fa1f677e9, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3184630060485197479, guid: bdbd59dd6d10a354bbd9999fa1f677e9, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3184630060485197479, guid: bdbd59dd6d10a354bbd9999fa1f677e9, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 1920
+      objectReference: {fileID: 0}
+    - target: {fileID: 3184630060485197479, guid: bdbd59dd6d10a354bbd9999fa1f677e9, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 1080
+      objectReference: {fileID: 0}
+    - target: {fileID: 3184630060485197479, guid: bdbd59dd6d10a354bbd9999fa1f677e9, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3184630060485197479, guid: bdbd59dd6d10a354bbd9999fa1f677e9, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3184630060485197479, guid: bdbd59dd6d10a354bbd9999fa1f677e9, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3184630060485197479, guid: bdbd59dd6d10a354bbd9999fa1f677e9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3184630060485197479, guid: bdbd59dd6d10a354bbd9999fa1f677e9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3184630060485197479, guid: bdbd59dd6d10a354bbd9999fa1f677e9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3184630060485197479, guid: bdbd59dd6d10a354bbd9999fa1f677e9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3184630060485197479, guid: bdbd59dd6d10a354bbd9999fa1f677e9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3184630060485197479, guid: bdbd59dd6d10a354bbd9999fa1f677e9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3184630060485197479, guid: bdbd59dd6d10a354bbd9999fa1f677e9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3184630060485197479, guid: bdbd59dd6d10a354bbd9999fa1f677e9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3184630060485197479, guid: bdbd59dd6d10a354bbd9999fa1f677e9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3184630060485197479, guid: bdbd59dd6d10a354bbd9999fa1f677e9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3184630060485197479, guid: bdbd59dd6d10a354bbd9999fa1f677e9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3184630060485197479, guid: bdbd59dd6d10a354bbd9999fa1f677e9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6111335278321188557, guid: bdbd59dd6d10a354bbd9999fa1f677e9, type: 3}
+      propertyPath: m_Name
+      value: LoadSavePanel Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 6111335278321188557, guid: bdbd59dd6d10a354bbd9999fa1f677e9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bdbd59dd6d10a354bbd9999fa1f677e9, type: 3}
+--- !u!1 &738771480 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6111335278321188557, guid: bdbd59dd6d10a354bbd9999fa1f677e9, type: 3}
+  m_PrefabInstance: {fileID: 738771479}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &738771481 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 3184630060485197479, guid: bdbd59dd6d10a354bbd9999fa1f677e9, type: 3}
+  m_PrefabInstance: {fileID: 738771479}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &761440898
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20780,6 +20911,8 @@ MonoBehaviour:
   buttonsPanel: {fileID: 1848871498}
   loadButton: {fileID: 953897785}
   replayButton: {fileID: 1274979233}
+  loadPanel: {fileID: 738771480}
+  resultPanel: {fileID: 137320611}
 --- !u!114 &885473311
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20858,6 +20991,7 @@ RectTransform:
   - {fileID: 676008258}
   - {fileID: 24226870}
   - {fileID: 137320612}
+  - {fileID: 738771481}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -21922,11 +22056,11 @@ PrefabInstance:
       objectReference: {fileID: 885473310}
     - target: {fileID: 8719783676639816525, guid: 4ff0dadd85acd3448aa97951e52449bd, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: LoadLastSave
+      value: OpenLoad
       objectReference: {fileID: 0}
     - target: {fileID: 8719783676639816525, guid: 4ff0dadd85acd3448aa97951e52449bd, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: UI_Scripts.EndingManager, Assembly-CSharp
+      value: Endgame.EndingManager, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 8924663021115170095, guid: 4ff0dadd85acd3448aa97951e52449bd, type: 3}
       propertyPath: m_Name
@@ -27715,12 +27849,12 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<size=150%><b>A Birb Game</b></size>\r\nUn jeu de l'Association N\xE9o-n\xE9o-militante
-    Chaisiste du C\xE9gep Limoilou\n\n\n\n<b>\xC9QUIPE</b>\n\nArtiste environnement
-    et \xE9clairage\nLudovic Tanguay\n\nProgrammeur gameplay\nF\xE9lix Bouchard\n\nProgrammeur
-    gameplay\nFr\xE9d\xE9rik Richer Balthazard\n\nProgrammeur interface et exp\xE9rience
-    utilisateur\nIsma\xEBl Barbeau-Kassouba\n\n<b>MUSIQUE</b>\nMusiques originales\nPaul
-    Moreau\nTous droits r\xE9serv\xE9s\n\n<b>EFFETS SONORES</b>\r\nGulp\r\nfreesound_community,
+  m_text: "<size=150%><b>The Lord of the Wings</b></size>\r\nUn jeu de l'Association
+    N\xE9o-n\xE9o-militante Chaisiste du C\xE9gep Limoilou\n\n\n\n<b>\xC9QUIPE</b>\n\nArtiste
+    environnement et \xE9clairage\nLudovic Tanguay\n\nProgrammeur gameplay\nF\xE9lix
+    Bouchard\n\nProgrammeur gameplay\nFr\xE9d\xE9rik Richer Balthazard\n\nProgrammeur
+    interface et exp\xE9rience utilisateur\nIsma\xEBl Barbeau-Kassouba\n\n<b>MUSIQUE</b>\nMusiques
+    originales\nPaul Moreau\nTous droits r\xE9serv\xE9s\n\n<b>EFFETS SONORES</b>\r\nGulp\r\nfreesound_community,
     Pixabay\r\n\r\nObject Falling\r\nfreeeverythingxx, Pixabay\r\n\r\nHard Object
     Drop\r\nPixabay\r\n\r\nLicence Pixabay\n\n<b>PERSONNAGES</b>\r\nChevalier : Knight
     D Pelegrini\r\nAnimations : Laying Moaning, Laying Idle, Laying Sleeping,\r\nLaying
@@ -37652,6 +37786,8 @@ MonoBehaviour:
   settingsPanel: {fileID: 582216069}
   quitPanel: {fileID: 2058678089}
   player: {fileID: 0}
+  savePanel: {fileID: 0}
+  loadPanel: {fileID: 0}
 --- !u!114 &1649210089
 MonoBehaviour:
   m_ObjectHideFlags: 0

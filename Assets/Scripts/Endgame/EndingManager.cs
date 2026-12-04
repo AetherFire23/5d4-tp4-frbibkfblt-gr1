@@ -1,7 +1,6 @@
 using System.Collections;
 using AudioScripts;
 using Knight.Pure;
-using SaveSystem;
 using TMPro;
 using UI_Scripts;
 using UnityEngine;
@@ -29,6 +28,8 @@ namespace Endgame
         public CanvasGroup buttonsPanel;
         public Button loadButton;
         public GameObject replayButton;
+        public GameObject loadPanel;
+        public GameObject resultPanel;
 
         IEnumerator Start()
         {
@@ -71,7 +72,7 @@ namespace Endgame
         {
             bool victory = GameManager.Instance.Victory;
             loadButton.gameObject.SetActive(!victory);
-            loadButton.interactable = Persistance.SaveExists(SceneLoadedListener.saveName);
+            loadButton.interactable = SaveMenu.AnySaveExists();
             replayButton.SetActive(victory);
 
             buttonsPanel.alpha = 0f;
@@ -84,10 +85,9 @@ namespace Endgame
             return Keyboard.current.escapeKey.wasPressedThisFrame || Mouse.current.leftButton.wasPressedThisFrame;
         }
 
-        public void LoadLastSave()
+        public void OpenLoad()
         {
-            SceneLoadedListener.loadFromSave = true;
-            GameManager.Instance.StartGame();
+            StartCoroutine(FadeHelper.SwitchPanels(resultPanel, loadPanel));
         }
 
         public void Replay()
