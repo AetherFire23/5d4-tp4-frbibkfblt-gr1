@@ -6,6 +6,9 @@ using UnityEngine;
 
 namespace SaveSystem
 {
+    /// <summary>
+    /// Superclass to handle save logic. It's a singleton with static function for shorter syntax.
+    /// </summary>
     public class Persistance
     {
         private GameSaver _gameSaver;

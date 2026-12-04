@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace SaveSystem
 {
+    /// <summary>
+    /// Creates food item from save or randomly
+    /// </summary>
     public class FoodItemFactory: MonoBehaviour
     {
         [SerializeField] public GameObject[] foodPrefabs;

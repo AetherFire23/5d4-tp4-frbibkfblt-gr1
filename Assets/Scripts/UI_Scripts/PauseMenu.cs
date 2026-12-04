@@ -64,6 +64,7 @@ namespace UI_Scripts
 
         public static void SaveGame()
         {
+            // get all food data and register it in the Persistance Singleton before saving to file
             Persistance.ClearFoodItems();
             foreach (var foodManager in FindObjectsByType<FoodManager>(FindObjectsSortMode.None))
             {
@@ -72,7 +73,6 @@ namespace UI_Scripts
             }
 
             Persistance.Save(SceneLoadedListener.saveName);
-            ;
         }
 
         public void OpenSettings()
