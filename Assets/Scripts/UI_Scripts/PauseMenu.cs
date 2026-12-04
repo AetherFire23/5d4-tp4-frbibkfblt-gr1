@@ -1,4 +1,3 @@
-using SaveSystem;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,6 +10,8 @@ namespace UI_Scripts
         public GameObject settingsPanel;
         public GameObject quitPanel;
         public NoclipPlayerController player;
+        public GameObject savePanel;
+        public GameObject loadPanel;
 
         void Update()
         {
@@ -22,6 +23,8 @@ namespace UI_Scripts
             else if (state != GameState.Paused) return;
             else if (settingsPanel.activeSelf) SwitchUIPanels(settingsPanel, pausePanel);
             else if (quitPanel.activeSelf) SwitchUIPanels(quitPanel, pausePanel);
+            else if (savePanel.activeSelf) SwitchUIPanels(savePanel, pausePanel);
+            else if (loadPanel.activeSelf) SwitchUIPanels(loadPanel, pausePanel);
             else Resume();
         }
 
@@ -37,14 +40,22 @@ namespace UI_Scripts
 
         void OnStateChanged(GameState state)
         {
+            //kills a panel fade still running from before
+            StopAllCoroutines();
             player.enabled = state == GameState.Playing;
             pauseRoot.SetActive(state == GameState.Paused);
 
             if (state != GameState.Paused) return;
 
+            CanvasGroup pauseGroup = pausePanel.GetComponent<CanvasGroup>();
+            pauseGroup.alpha = 1f;
+            pauseGroup.interactable = true;
+
             pausePanel.SetActive(true);
             settingsPanel.SetActive(false);
             quitPanel.SetActive(false);
+            savePanel.SetActive(false);
+            loadPanel.SetActive(false);
         }
 
         public void Resume()
@@ -57,22 +68,21 @@ namespace UI_Scripts
             GameManager.Instance.Pause();
         }
 
+        // ReSharper disable Unity.PerformanceAnalysis
         public void SwitchUIPanels(GameObject sourcePanel, GameObject targetPanel)
         {
             StartCoroutine(FadeHelper.SwitchPanels(sourcePanel, targetPanel));
         }
 
-        public static void SaveGame()
+        public void SaveGame()
         {
-            // get all food data and register it in the Persistance Singleton before saving to file
-            Persistance.ClearFoodItems();
-            foreach (var foodManager in FindObjectsByType<FoodManager>(FindObjectsSortMode.None))
-            {
-                Persistance.RegisterFoodItem(foodManager.GetObjectData());
-                Persistance.RegisterPlayerData(FindFirstObjectByType<NoclipPlayerController>().GetObjectData());
-            }
+            //the save panel can get all food data and register it in the Persistance Singleton before saving to file
+            SwitchUIPanels(pausePanel, savePanel);
+        }
 
-            Persistance.Save(SceneLoadedListener.saveName);
+        public void OpenLoad()
+        {
+            SwitchUIPanels(pausePanel, loadPanel);
         }
 
         public void OpenSettings()

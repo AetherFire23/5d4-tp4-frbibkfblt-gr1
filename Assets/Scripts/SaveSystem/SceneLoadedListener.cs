@@ -53,7 +53,7 @@ public class SceneLoadedListener : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.F1)) // F1 is a shortcut to save the game
         {
-            PauseMenu.SaveGame();
+            SaveMenu.SaveGame(saveName);
         }
     }
 }
