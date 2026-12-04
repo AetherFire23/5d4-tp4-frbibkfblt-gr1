@@ -11,12 +11,11 @@ public class KnightRegionScript : MonoBehaviour
     [SerializeField] private ParticleSystem fireParticles;
     [SerializeField] private Animator knightAnimator;
     [SerializeField] private Material healthMaterial;
-
     [SerializeField] private SkinnedMeshRenderer _skinnedMeshRenderer;
+    
     private BirdInventory birdInventory;
     public KnightState Knight { get; set; } = new KnightState();
-
-
+    
     public void Awake()
     {
         Persistance.RegisterKnightRegion(this);
@@ -55,8 +54,8 @@ public class KnightRegionScript : MonoBehaviour
         Destroy(foodManager.gameObject);
 
 
-        var healthMat = _skinnedMeshRenderer.materials.First(x => x.name == "Shader Graphs/HealthShader2");
-        healthMat.SetFloat("health", maxHealth - Knight.Health);
+        var healthMat = _skinnedMeshRenderer.materials.First(x => x.name == "HealthShader2 (Instance)");
+        healthMat.SetFloat("_health", maxHealth - Knight.Health);
     }
 
     public void OnEndAnimation()
