@@ -20,6 +20,8 @@ public class GameManager : MonoBehaviour
     public bool Victory { get; private set; }
     public List<KnightAfflictionTypes> RemainingAfflictions { get; private set; } = new();
 
+    //Constructs the black screen behind the endgame scenes outcomes (win = credits roll and lose = defeat message)
+    //built this way to start avoiding scene edits that create merge conflcits
     void Awake()
     {
         Canvas canvas = gameObject.AddComponent<Canvas>();
@@ -41,6 +43,7 @@ public class GameManager : MonoBehaviour
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
+    //important to use unscaled time, otherwise pausing stops the shader's movement
     void Update()
     {
         Shader.SetGlobalFloat("_UnscaledTime", Time.unscaledTime);
@@ -82,31 +85,39 @@ public class GameManager : MonoBehaviour
         OnStateChanged?.Invoke(state);
     }
 
+    //if game is unpaused, pasue it
     public void Pause()
     {
         if (State == GameState.Playing) SetState(GameState.Paused);
     }
 
+    //if game is paused, unpause it
     public void Resume()
     {
         if (State == GameState.Paused) SetState(GameState.Playing);
     }
 
+    //fades out current scene, unloads it, loads the main menu, and fades it in
     public void GoToMenu()
     {
         StartCoroutine(FadeAndLoad("Scenes/MainMenu"));
     }
 
+    //fades out current scene, unloads it, loads the main scene, and fades it in
     public void StartGame()
     {
         StartCoroutine(FadeAndLoad("Scenes/MainScene"));
     }
 
+    //shuts down the game
     public void ExitApp()
     {
         Application.Quit();
     }
 
+    //reads the knight,s state. remaining afflictions remains empty if afflictions are cured.
+    //sets the state of the game as empty, then fades out current scene, unloads it, loads the endgame scene and 
+    //fades it in
     public void EndGame(KnightState knight)
     {
         Debug.Log("SHOULD ENTER END GAME");
@@ -120,12 +131,14 @@ public class GameManager : MonoBehaviour
         StartCoroutine(FadeAndLoad("Scenes/EndgameScene"));
     }
 
+    //through inspector when in game and selecting game manager, can trigger defeat
     [ContextMenu("Test Defeat")]
     void TestDefeat()
     {
         EndGame(new KnightState());
     }
 
+    //through inspector when in game and selecting game manager, can trigger victory
     [ContextMenu("Test Victory")]
     void TestVictory()
     {
@@ -134,6 +147,13 @@ public class GameManager : MonoBehaviour
         EndGame(knight);
     }
 
+    /* receives a string path to a target scene
+     * gameManager's code-drawn black screen starts blocking raycasts, prevents triggering other transitions or actions
+     * calls successively, on each frame, the fade method to increase opacity until the blackscreen obscures the
+     * current scene. then, loads the next scene, and
+     * after a buffer time, reuses the same process, this time reducing opacity gradually, per frame, until the black
+     * screen is hidden. disables raycasts at that point on the blackscreen.
+     */
     IEnumerator FadeAndLoad(string scenePath)
     {
         BlackScreen.blocksRaycasts = true;

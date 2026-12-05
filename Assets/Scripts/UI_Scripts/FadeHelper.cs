@@ -8,6 +8,8 @@ namespace UI_Scripts
         const float fadeDuration = 0.25f;
         const float maxStep = 0.05f;
 
+        //leveraging CanvasGroup functions, makes the object (usually a panel) and its children inactive in favor of 
+        //another one t otake its place calls fade on every frame to smoothly transition between them
         public static IEnumerator SwitchPanels(GameObject from, GameObject to)
         {
             CanvasGroup fromGroup = from.GetComponent<CanvasGroup>();
@@ -26,6 +28,8 @@ namespace UI_Scripts
             toGroup.interactable = true;
         }
 
+        //takes the whole canvas group (usually a panel and its children UI elements), fades them until the target is
+        //reached (0 being 0% alpha or opacity, 1 being 100%), over a given duration
         public static IEnumerator Fade(CanvasGroup group, float target, float duration = fadeDuration)
         {
             float start = group.alpha;

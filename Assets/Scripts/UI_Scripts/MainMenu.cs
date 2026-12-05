@@ -22,6 +22,7 @@ namespace UI_Scripts
             lorePanel.SetActive(false);
         }
 
+        //Starts the game manager's work and tells the sceneload listner to grab the most recent save
         public void Continue()
         {
             GameManager.Instance.StartGame();
@@ -29,28 +30,32 @@ namespace UI_Scripts
             SceneLoadedListener.saveName = SaveMenu.MostRecentSave();
         }
 
+        //Turns off the main menu panel to show the lore & instructions panel
         public void NewGame()
         {
             SceneLoadedListener.loadFromSave = false;
             StartCoroutine(FadeHelper.SwitchPanels(mainPanel, lorePanel));
         }
 
+        //Turns off the main panel to show the settings panel
         public void OpenSettings()
         {
             StartCoroutine(FadeHelper.SwitchPanels(mainPanel, settingsPanel));
         }
 
+        //Turns off the settings panel and activates the parent main panel
         public void CloseSettings()
         {
             StartCoroutine(FadeHelper.SwitchPanels(settingsPanel, mainPanel));
         }
 
+        //Turns off the main panel to display the load save panel
         public void OpenLoad()
         {
             StartCoroutine(FadeHelper.SwitchPanels(mainPanel, loadPanel));
         }
 
-
+        //Closes the game
         public void Quit()
         {
             GameManager.Instance.ExitApp();

@@ -13,6 +13,9 @@ namespace UI_Scripts
         public GameObject savePanel;
         public GameObject loadPanel;
 
+        //tracks if the escape key was activated. if so, refer to the current state of the pause menu.
+        //based on the state, we know what is active and therefore know where to transition back from that active UI
+        //ex : which parent to load using the fading SwitchUIPanels method
         void Update()
         {
             if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
@@ -28,16 +31,22 @@ namespace UI_Scripts
             else Resume();
         }
 
+        //subscribe pauseMenu to gamemanager<s onstateChanged event
         void OnEnable()
         {
             GameManager.Instance.OnStateChanged += OnStateChanged;
         }
 
+        //unsubscribe pauseMenu to gamemanager<s onstateChanged event
         void OnDisable()
         {
             GameManager.Instance.OnStateChanged -= OnStateChanged;
         }
 
+        //event which is called every time the state changes. arg is the new state.
+        //stop leftover fades, turn on or off player controls per the current gameState
+        //if state is paused, shows the pausePanel and its immediate, relevant children
+        //and by default, makes all other save Panels inactive as a precaution
         void OnStateChanged(GameState state)
         {
             //kills a panel fade still running from before
@@ -58,11 +67,13 @@ namespace UI_Scripts
             loadPanel.SetActive(false);
         }
 
+        //remove the pause state
         public void Resume()
         {
             GameManager.Instance.Resume();
         }
 
+        //activate the pause state
         public void Pause()
         {
             GameManager.Instance.Pause();
@@ -80,16 +91,19 @@ namespace UI_Scripts
             SwitchUIPanels(pausePanel, savePanel);
         }
 
+        //opens the load save panel, closes the previous panel
         public void OpenLoad()
         {
             SwitchUIPanels(pausePanel, loadPanel);
         }
 
+        //opens the settings
         public void OpenSettings()
         {
             SwitchUIPanels(pausePanel, settingsPanel);
         }
 
+        //closes the settings
         public void CloseSettings()
         {
             SwitchUIPanels(settingsPanel, pausePanel);

@@ -11,6 +11,8 @@ namespace UI_Scripts
         float readyTime;
         bool started;
 
+        //waits for keypress to do anything. if keypressed, starts the game, then prevents registering any other
+        //key or mouse click activations (which would cause multiple start game calls)
         void Update()
         {
             if (started || Time.unscaledTime < readyTime) return;
@@ -24,6 +26,8 @@ namespace UI_Scripts
             GameManager.Instance.StartGame();
         }
 
+
+        //make sure there is no music on the lore screen
         void OnEnable()
         {
             readyTime = Time.unscaledTime + inputDelay;
