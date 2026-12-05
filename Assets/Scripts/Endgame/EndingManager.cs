@@ -31,6 +31,8 @@ namespace Endgame
         public GameObject loadPanel;
         public GameObject resultPanel;
 
+        //plays victory or defeat music, lets player enjoy scene for sceneViewTime seconds, fades to black
+        //afterwards, rolls credits (victrory) or shows the defeat panel. finally shows appropriate navigation buttons
         IEnumerator Start()
         {
             if (MusicController.Instance != null)
@@ -42,6 +44,7 @@ namespace Endgame
             yield return ShowButtons();
         }
 
+        //moves credits text up every frame until it leaves the screen or skips on SkipPressed true
         IEnumerator RollCredits()
         {
             creditsPanel.SetActive(true);
@@ -57,6 +60,8 @@ namespace Endgame
             creditsPanel.SetActive(false);
         }
 
+        //for each affliction still active at knight death/gameover, show the right affliction icon
+        //fades the defeat panel into view
         IEnumerator ShowDefeat()
         {
             for (int i = 0; i < afflictionIcons.Length; i++)
@@ -68,6 +73,8 @@ namespace Endgame
             return FadeHelper.Fade(defeatPanel, 1f, endFadeTime);
         }
 
+        //defeat shows "charger" (greyed out if no save), victory shows "rejouer"
+        //buttons fade into view
         IEnumerator ShowButtons()
         {
             bool victory = GameManager.Instance.Victory;
@@ -80,16 +87,19 @@ namespace Endgame
             return FadeHelper.Fade(buttonsPanel, 1f);
         }
 
+        //returns true if escape key was pressed or left click was pressed
         static bool SkipPressed()
         {
             return Keyboard.current.escapeKey.wasPressedThisFrame || Mouse.current.leftButton.wasPressedThisFrame;
         }
 
+        //hides whole result panel and its children, fades into view the load panel
         public void OpenLoad()
         {
             StartCoroutine(FadeHelper.SwitchPanels(resultPanel, loadPanel));
         }
 
+        //starts a new game right away
         public void Replay()
         {
             SceneLoadedListener.loadFromSave = false;

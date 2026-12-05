@@ -7,6 +7,7 @@ namespace AudioScripts
     {
         public AudioResource music;
 
+        //when the bird enters the zone, switches the music to this zone's track. ignores anything that isn't the bird
         void OnTriggerEnter(Collider other)
         {
             if (other.GetComponentInParent<NoclipPlayerController>() == null) return;

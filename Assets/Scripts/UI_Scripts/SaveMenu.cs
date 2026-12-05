@@ -19,6 +19,7 @@ namespace UI_Scripts
         public GameObject backPanel;
         public bool loadMode;
 
+        //when save menu is activated, builds the buttons
         void OnEnable()
         {
             PopulateSaveMenu();
@@ -30,6 +31,7 @@ namespace UI_Scripts
             PopulateSaveMenu();
         }
 
+        //gathers every food item and the player's data, registers them in persistance, then writes save files
         public static void SaveGame(string saveName)
         {
             print("saving game");
@@ -43,6 +45,8 @@ namespace UI_Scripts
             Persistance.Save(saveName);
         }
 
+        //called by slot button in load mode (arg set in inspector on buttons)
+        //tells save system which save to load, then tells the game manager to start the game
         public void Load(int slot)
         {
             //blocks additional clicks when loading starts
@@ -53,12 +57,15 @@ namespace UI_Scripts
             GameManager.Instance.StartGame();
         }
 
+        //true if at least one of the 3 slots has a save
         public static bool AnySaveExists()
         {
             return Persistance.SaveExists(Save1Name) || Persistance.SaveExists(Save2Name) ||
                    Persistance.SaveExists(Save3Name);
         }
 
+        //returns name of newest save ore null if none
+        //compares player json last write time
         public static string MostRecentSave()
         {
             string mostRecent = null;
@@ -80,6 +87,7 @@ namespace UI_Scripts
             return mostRecent;
         }
 
+        //builds each button wit hthe correct save data and name
         public void PopulateSaveMenu()
         {
             PopulateButton(saveSlot1, Save1Name);
@@ -87,6 +95,7 @@ namespace UI_Scripts
             PopulateButton(saveSlot3, Save3Name);
         }
 
+        //in load mode, empty slots are greyed out. occupied ones show the knight's afflictions
         public void PopulateButton(Button saveSlot, string saveName)
         {
             bool exists = Persistance.SaveExists(saveName);
@@ -104,12 +113,14 @@ namespace UI_Scripts
             }
         }
 
+        //writes the text on the buttons (save slots) and prevents text from capturing clicks
         private void EnableSaveSlot(Button saveSlot, string saveName)
         {
             saveSlot.GetComponentInChildren<TextMeshProUGUI>().text = saveName;
             saveSlot.GetComponentInChildren<TextMeshProUGUI>().raycastTarget = false;
         }
 
+        //fades back to previous panel. runs on parentPanel in case this panel gets deactivated mid coroutine
         public void Back()
         {
             parentPanel.GetComponent<MonoBehaviour>().StartCoroutine(FadeHelper.SwitchPanels(gameObject, backPanel));

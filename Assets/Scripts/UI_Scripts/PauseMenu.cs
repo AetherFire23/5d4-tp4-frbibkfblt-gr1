@@ -79,12 +79,15 @@ namespace UI_Scripts
             GameManager.Instance.Pause();
         }
 
+        //shortcut to fadeHelper's SwitchPanels, public so the buttons can call it. fades out the source panel, fades in
+        //the target
         // ReSharper disable Unity.PerformanceAnalysis
         public void SwitchUIPanels(GameObject sourcePanel, GameObject targetPanel)
         {
             StartCoroutine(FadeHelper.SwitchPanels(sourcePanel, targetPanel));
         }
 
+        //opens t he save panel and closes the pause panel. the actual saving happens in save panel
         public void SaveGame()
         {
             //the save panel can get all food data and register it in the Persistance Singleton before saving to file

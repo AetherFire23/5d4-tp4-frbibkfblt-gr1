@@ -8,6 +8,8 @@ namespace Endgame
         [SerializeField] private GameObject bird;
         [SerializeField] private GameObject birdAlone;
 
+        //if victory flag on, remove the lone bird intended for defeat cutscene
+        //otherwise, defeat the united pair inteded for the victory cutscene
         void Start()
         {
             if (GameManager.Instance.Victory)

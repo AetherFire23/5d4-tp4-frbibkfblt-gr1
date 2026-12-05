@@ -12,6 +12,8 @@ namespace UI_Scripts
         public Button loadButton;
         public GameObject lorePanel;
 
+        //on load, shows continue only if save exists, greys out load if no save at all
+        //shows main panel hides every other one by default
         void Start()
         {
             continueButton.SetActive(SaveMenu.MostRecentSave() != null);

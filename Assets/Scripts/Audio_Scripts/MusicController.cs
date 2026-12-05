@@ -15,6 +15,8 @@ namespace AudioScripts
         public AudioSource other;
         public float musicVolume;
 
+        //only one music controller can exist, singleton pattern. if already exist, destroys itself
+        //survives scene changes, reads saved volume levels, creates 2nd audio source for soundtrack crossfades
         void Awake()
         {
             if (Instance != null)
@@ -40,12 +42,15 @@ namespace AudioScripts
             other.priority = current.priority;
         }
 
+        //called by the music volume slider, applies the new volume to the current track
         public void SetVolume(float value)
         {
             musicVolume = value;
             current.volume = value;
         }
 
+        //switches to new track: swaps two audio sources, starts the new track on the silent one, then crossfades
+        //does nothing if that track is already playing. Play(null) fades music to silence. intended in some scenes
         public void Play(AudioResource music)
         {
             if (current.resource == music) return;
@@ -64,6 +69,8 @@ namespace AudioScripts
             StartCoroutine(Crossfade());
         }
 
+        //over fadeTime, raises the new track's volume and lowers old one's, then stops old one
+        //unsacaled time so it works while paused
         IEnumerator Crossfade()
         {
             float inStart = current.volume;
