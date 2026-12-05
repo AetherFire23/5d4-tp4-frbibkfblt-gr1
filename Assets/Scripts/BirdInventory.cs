@@ -3,12 +3,21 @@ using UnityEngine;
 
 public class BirdInventory : MonoBehaviour
 {
+    /// <summary>
+    /// The currently grabbed item.
+    /// </summary>
     private FoodManager grabbedItem;
+
+    /// <summary>
+    /// The radius of pickup of item.
+    /// </summary>
     [SerializeField] private float itemPickupRadius;
 
+    /// <summary>
+    /// The currently held item by the bird. 
+    /// </summary>
     private GameObject holding;
 
-    // Update is called once per frame
     void Update()
     {
         bool mustGrab = Input.GetKeyDown(KeyCode.E) && grabbedItem is null;
@@ -30,7 +39,7 @@ public class BirdInventory : MonoBehaviour
         }
         else if (mustDropItem)
         {
-           StopGrabbing();
+            StopGrabbing();
         }
     }
 

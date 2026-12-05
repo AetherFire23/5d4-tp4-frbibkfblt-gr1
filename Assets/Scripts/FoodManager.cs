@@ -5,15 +5,25 @@ using Knight.Pure;
 using SaveSystem;
 using UnityEngine;
 
+/**
+ * Item to place on a food / Reagent.
+ * Determines the effect it has on the Knight.
+ */
 public class FoodManager : MonoBehaviour
 {
     private Rigidbody rb;
 
+    // Position relative to the Bird when an item is grabbed (lower currently)
     private Vector3 FORWARD_GRAB = new Vector3(0, 0, -0.2f);
+
+    // Drop height of the reagent. A little higher than the bird to prevent clipping through the map 
     private Vector3 DROP_HIGHER = new Vector3(0, 1, 0);
 
+    // The reagent's name. A design error made it so that i need another Getter => to get the name from an external script. Whoops.
+    // Refactoring may cause bugs due to inspector dependencies :) 
     [SerializeField] private string name;
     public string FoodName => name;
+    
     [SerializeField] private List<KnightAfflictionTypes> cures;
     [SerializeField] private List<KnightAfflictionTypes> inflicts;
     [SerializeField] private List<KnightAfflictionTypes> prevents;
@@ -41,14 +51,18 @@ public class FoodManager : MonoBehaviour
     {
         IsGrabbed = true;
         transform.SetParent(oiseau);
-        transform.rotation = Quaternion.identity;
-        transform.localPosition = FORWARD_GRAB;
+        transform.rotation = Quaternion.identity; // Make it stand upright 
+        transform.localPosition = FORWARD_GRAB; // Make it below the bird. 
         Debug.Log("LOCAL POSITION OF FUCKING IETM" + transform.localPosition);
-        rb.constraints = RigidbodyConstraints.FreezeAll;
+        rb.constraints = RigidbodyConstraints.FreezeAll; // Have it not react to physics.
         GetComponent<Collider>().enabled = false;
-        transform.localScale /= sizeMultiplier;
+        transform.localScale /= sizeMultiplier; // Have it smaller
     }
 
+    
+    /// <summary>
+    /// Opposite of AttachItem. 
+    /// </summary>
     public void DetachItem()
     {
         IsGrabbed = false;

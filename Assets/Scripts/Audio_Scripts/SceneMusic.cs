@@ -7,6 +7,7 @@ namespace AudioScripts
     {
         public AudioResource music;
 
+        //when the scene starts, asks the music controller to switch to this scene's music
         void Start()
         {
             if (MusicController.Instance != null)
@@ -14,6 +15,5 @@ namespace AudioScripts
                 MusicController.Instance.Play(music);
             }
         }
-
     }
 }

@@ -5,6 +5,9 @@ using UnityEngine;
 
 namespace Knight
 {
+    /**
+     * Helper type to save the knight. The game save system required a certain Object shape that KnightState itself did not respect.  
+     */
     [Serializable]
     public class KnightRegionSave : ObjectData
     {

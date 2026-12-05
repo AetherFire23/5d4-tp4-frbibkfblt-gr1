@@ -1,7 +1,8 @@
-﻿using System;
-
-namespace Knight.Pure
+﻿namespace Knight.Pure
 {
+    /**
+     * A knight's Affliction.
+     */
     public class KnightAffliction
     {
         public delegate void KnightAfflictionUpdated(KnightAffliction affliction);
@@ -80,6 +81,11 @@ namespace Knight.Pure
         public void Refresh()
         {
             this.TriggerOnUpdated.Invoke(this);
+        }
+
+        public override string ToString()
+        {
+            return KnightAfflictionType.ToString();
         }
     }
 }

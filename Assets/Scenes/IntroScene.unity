@@ -650,7 +650,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: A Birb Game
+  m_text: The Lord of the Wings
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e2f7caf616a66e74cb94456355817635, type: 2}
   m_sharedMaterial: {fileID: -6553529685745788696, guid: e2f7caf616a66e74cb94456355817635, type: 2}
