@@ -4,9 +4,9 @@ using System.Linq;
 
 namespace Knight.Pure
 {
-    /**
-     *
-     */
+    /// <summary>
+    /// A reagent is what cures or inflicts afflictions on the Knight. 
+    /// </summary>
     public class Reagent
     {
         public string Name { get; private set; }

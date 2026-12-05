@@ -9,10 +9,16 @@ namespace Knight.Pure
     [Serializable]
     public class KnightState
     {
+        /// <summary>
+        /// Constant for determining Health. Sadly cannot be set in Editor due to weird timing issues with the order
+        /// of Script / scene loading. 
+        /// </summary>
         public const int MAX_HEALTH = 3;
 
         public delegate void OnKnightDeath(KnightState knightState);
-
+        /// <summary>
+        /// Event that triggers when the Knight reaches 0 Health.
+        /// </summary>
         public event OnKnightDeath TriggerOnKnightDeath;
 
         public delegate void OnKnightFullyCured(KnightState knightState);
@@ -28,8 +34,19 @@ namespace Knight.Pure
         public List<KnightAffliction> Afflictions => new List<KnightAffliction>()
             { Hunger, Poison, Bleeding, Curse };
 
+        /// <summary>
+        /// When all afflictions are cured 
+        /// </summary>
         public bool IsFullyCured => Afflictions.TrueForAll(x => x.IsCured);
+        
+        /// <summary>
+        /// When all affilicted are NOT cured. 
+        /// </summary>
         public bool IsAllAfflicted => Afflictions.TrueForAll(x => !x.IsCured);
+        
+        /// <summary>
+        /// When Health == 0
+        /// </summary>
         public bool IsDead => Health == 0;
 
 
@@ -38,6 +55,13 @@ namespace Knight.Pure
             this.Health = MAX_HEALTH;
         }
 
+        /// <summary>
+        /// Causes the knight's statuses to change.
+        /// Will kill the knight if health is equal to zero and will Trigger OnKnightDeath or
+        /// TriggerOnKnightFullyCured . 
+        /// </summary>
+        /// <param name="reagent"></param>
+        /// <exception cref="Exception"></exception>
         public void ReceiveReagent(Reagent reagent)
         {
             if (IsFullyCured || IsDead)

@@ -4,8 +4,10 @@ using SaveSystem;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-
-public class ItemSpotManager: MonoBehaviour
+/// <summary>
+/// Manages a spawning spot. You can choose in the Editor which Reagent randomly spawns on it. 
+/// </summary>
+public class ItemSpotManager : MonoBehaviour
 {
     private class ItemSpotManagerGameData : ObjectData
     {
@@ -34,5 +36,4 @@ public class ItemSpotManager: MonoBehaviour
         SpawnedItem = spawnableItems[itemGeneratedIndex];
         Instantiate(SpawnedItem, position, rotation);
     }
-    
 }
