@@ -1,15 +1,18 @@
 using System.Collections.Generic;
 using Knight.Pure;
+using Narration;
+using TMPro;
 using UnityEngine;
 
 namespace ItemInteractions
 {
     /**
-     * There is a special godray in the map. It elevates slowly. When it's too far away from the book it's shining, it becomes cursed.
+     * There is a special godray in the map. It elevates slowly. When it's too far away from the book it's shining at, it becomes cursed.
      */
     public class GodrayInteractionScript : MonoBehaviour
     {
         [SerializeField] private float godrayMovespeed;
+        [SerializeField] private PaperNoteScript godrayText;
 
         public void Update()
         {
@@ -42,12 +45,16 @@ namespace ItemInteractions
                 return;
             }
 
+
+            // Make the book cursed 
             ReagentStats reagentStats = new ReagentStats()
             {
                 Inflicts = new List<KnightAfflictionTypes>() { KnightAfflictionTypes.Curse }
             };
 
             foodManager.UpdateReagentStats(reagentStats);
+            this.godrayText.Text = "La lumière a quitté ce lieu; si seulement vous étiez arrivés plus tôt. ";
+            // Change the paper note script !
         }
     }
 }

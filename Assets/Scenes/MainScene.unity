@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1.45
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 39d27e80110a983468075fd1868610d7, type: 2}
   m_HaloStrength: 0.033
   m_FlareStrength: 1
   m_FlareFadeSpeed: 4
@@ -4983,6 +4983,11 @@ PrefabInstance:
     - target: {fileID: 4051830988128407019, guid: 6ea636b262cb6f64e8cdb793059ae843, type: 3}
       propertyPath: m_Size.z
       value: 285.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4512211922967458158, guid: 6ea636b262cb6f64e8cdb793059ae843, type: 3}
+      propertyPath: Text
+      value: 'Autrefois, les druides passaient par ici. La vie continuait dans le
+        village. '
       objectReference: {fileID: 0}
     - target: {fileID: 4512211922967458158, guid: 6ea636b262cb6f64e8cdb793059ae843, type: 3}
       propertyPath: text
@@ -10107,7 +10112,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 677648666302269566, guid: 6ea636b262cb6f64e8cdb793059ae843, type: 3}
       propertyPath: m_Name
-      value: TempNote 1
+      value: CatholicBookNote
       objectReference: {fileID: 0}
     - target: {fileID: 4051830988128407019, guid: 6ea636b262cb6f64e8cdb793059ae843, type: 3}
       propertyPath: m_Size.x
@@ -10120,6 +10125,10 @@ PrefabInstance:
     - target: {fileID: 4051830988128407019, guid: 6ea636b262cb6f64e8cdb793059ae843, type: 3}
       propertyPath: m_Size.z
       value: 220.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4512211922967458158, guid: 6ea636b262cb6f64e8cdb793059ae843, type: 3}
+      propertyPath: Text
+      value: "Ce livre est-il ensorcel\xE9?"
       objectReference: {fileID: 0}
     - target: {fileID: 4512211922967458158, guid: 6ea636b262cb6f64e8cdb793059ae843, type: 3}
       propertyPath: text
@@ -19291,6 +19300,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6599557221028415712, guid: 6ea636b262cb6f64e8cdb793059ae843, type: 3}
   m_PrefabInstance: {fileID: 301634501}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &607500544 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4512211922967458158, guid: 6ea636b262cb6f64e8cdb793059ae843, type: 3}
+  m_PrefabInstance: {fileID: 301634501}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f62a5c7b9132dc54cbab7e1751f3ff7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &609936480 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2729321804267609439, guid: d6381b13fd9cf7d4093828ff2f96f871, type: 3}
@@ -20138,63 +20158,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 100000, guid: a5e9d465d23f35445af44c891b822892, type: 3}
   m_PrefabInstance: {fileID: 10935765}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &634393669
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 6494889439086168784, guid: fa4ec5281471b474eb61c0e9f8b9f1f9, type: 3}
-      propertyPath: m_Name
-      value: Steak
-      objectReference: {fileID: 0}
-    - target: {fileID: 8248564964364167017, guid: fa4ec5281471b474eb61c0e9f8b9f1f9, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 1501.5796
-      objectReference: {fileID: 0}
-    - target: {fileID: 8248564964364167017, guid: fa4ec5281471b474eb61c0e9f8b9f1f9, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 13.655823
-      objectReference: {fileID: 0}
-    - target: {fileID: 8248564964364167017, guid: fa4ec5281471b474eb61c0e9f8b9f1f9, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 2692.8948
-      objectReference: {fileID: 0}
-    - target: {fileID: 8248564964364167017, guid: fa4ec5281471b474eb61c0e9f8b9f1f9, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8248564964364167017, guid: fa4ec5281471b474eb61c0e9f8b9f1f9, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8248564964364167017, guid: fa4ec5281471b474eb61c0e9f8b9f1f9, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8248564964364167017, guid: fa4ec5281471b474eb61c0e9f8b9f1f9, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8248564964364167017, guid: fa4ec5281471b474eb61c0e9f8b9f1f9, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8248564964364167017, guid: fa4ec5281471b474eb61c0e9f8b9f1f9, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8248564964364167017, guid: fa4ec5281471b474eb61c0e9f8b9f1f9, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: fa4ec5281471b474eb61c0e9f8b9f1f9, type: 3}
 --- !u!1 &642308518 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -5367985971853198730, guid: 582065b140709034488a62de20c74ee3, type: 3}
@@ -22612,6 +22575,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   godrayMovespeed: 0.25
+  godrayText: {fileID: 607500544}
 --- !u!1001 &764754243
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -29366,15 +29330,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 400124, guid: 0646ceebc81f52a4e8a676e94ab46092, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1513.87
+      value: 1513.871
       objectReference: {fileID: 0}
     - target: {fileID: 400124, guid: 0646ceebc81f52a4e8a676e94ab46092, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 6.48
+      value: 1.862
       objectReference: {fileID: 0}
     - target: {fileID: 400124, guid: 0646ceebc81f52a4e8a676e94ab46092, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 2686.64
+      value: 2686.616
       objectReference: {fileID: 0}
     - target: {fileID: 400124, guid: 0646ceebc81f52a4e8a676e94ab46092, type: 3}
       propertyPath: m_LocalRotation.w
@@ -60726,4 +60690,3 @@ SceneRoots:
   - {fileID: 1808939622}
   - {fileID: 1718619788}
   - {fileID: 372461759}
-  - {fileID: 634393669}

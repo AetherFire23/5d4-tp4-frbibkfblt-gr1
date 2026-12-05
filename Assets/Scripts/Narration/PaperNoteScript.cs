@@ -1,12 +1,13 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Narration
 {
     public class PaperNoteScript : MonoBehaviour
     {
-        [SerializeField] private string text;
+        [FormerlySerializedAs("text")] [SerializeField] public string Text;
 
         private TextMeshProUGUI narrativePanel;
 
@@ -28,7 +29,7 @@ namespace Narration
             }
 
             this.narrativePanel.enabled = true;
-            this.narrativePanel.text = this.text;
+            this.narrativePanel.text = this.Text;
         }
 
         public void OnTriggerExit(Collider collision)
